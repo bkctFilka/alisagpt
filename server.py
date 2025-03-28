@@ -1,38 +1,34 @@
-﻿from flask import Flask, request, jsonify
-import openai  # Заменим на API ChatGPT
+from flask import Flask, request, jsonify
+import openai
+import os
 
 app = Flask(__name__)
 
-# Настройка API-ключа (если используешь OpenAI)
-openai.api_key = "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"
+# API-ключ теперь берётся из переменных окружения (БЕЗОПАСНЕЕ)
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
 @app.route("/alice", methods=["POST"])
 def alice_skill():
     data = request.json
-    user_text = data["request"]["original_utterance"]  # Получаем текст от пользователя
+    
+    # Проверяем, пришли ли данные
+    if not data or "request" not in data or "original_utterance" not in data["request"]:
+        return jsonify({"error": "Некорректный запрос"}), 400
 
-# Отправляем запрос в ChatGPT
-try:
-    response = openai.ChatCompletion.create(
-        model="gpt-4",
-        messages=[{"role": "user", "content": user_text}]
-    )
-    gpt_response = response["choices"][0]["message"]["content"]
-except Exception as e:
-    print("Ошибка OpenAI:", str(e))
-    gpt_response = "Ошибка при обработке запроса."
+    user_text = data["request"]["original_utterance"]
 
-return jsonify({
-    "version": data["version"],
-    "session": data["session"],
-    "response": {
-        "text": gpt_response,
-        "end_session": False
-    }
-})
-    # Получаем ответ и отправляем Алисе
-    gpt_response = response["choices"][0]["message"]["content"]
+    # Отправляем запрос в OpenAI
+    try:
+        response = openai.ChatCompletion.create(
+            model="gpt-4",
+            messages=[{"role": "user", "content": user_text}]
+        )
+        gpt_response = response["choices"][0]["message"]["content"]
+    except Exception as e:
+        print("Ошибка OpenAI:", str(e))
+        gpt_response = "Ошибка при обработке запроса."
 
+    # Отправляем ответ Алисе
     return jsonify({
         "version": data["version"],
         "session": data["session"],
@@ -42,5 +38,6 @@ return jsonify({
         }
     })
 
-if __name__ == "__main__":
+# Запуск сервера
+if name == "__main__":
     app.run(host="0.0.0.0", port=5000)
