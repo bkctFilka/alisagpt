@@ -13,7 +13,7 @@ def alice_skill():
 
     # Отправляем запрос в ChatGPT
     try:
-    response = openai.ChatCompletion.create(
+        response = openai.ChatCompletion.create(
         model="gpt-4",
         messages=[{"role": "user", "content": user_text}]
     )
