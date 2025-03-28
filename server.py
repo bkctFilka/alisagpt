@@ -12,11 +12,24 @@ def alice_skill():
     user_text = data["request"]["original_utterance"]  # Получаем текст от пользователя
 
     # Отправляем запрос в ChatGPT
+    try:
     response = openai.ChatCompletion.create(
-        model="gpt-4", 
+        model="gpt-4",
         messages=[{"role": "user", "content": user_text}]
     )
+    gpt_response = response["choices"][0]["message"]["content"]
+except Exception as e:
+    print("Ошибка OpenAI:", str(e))
+    gpt_response = "Ошибка при обработке запроса."
 
+return jsonify({
+    "version": data["version"],
+    "session": data["session"],
+    "response": {
+        "text": gpt_response,
+        "end_session": False
+    }
+})
     # Получаем ответ и отправляем Алисе
     gpt_response = response["choices"][0]["message"]["content"]
 
