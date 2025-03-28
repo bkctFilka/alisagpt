@@ -20,7 +20,7 @@ def alice_skill():
     # Отправляем запрос в OpenAI
     try:
         response = openai.ChatCompletion.create(
-            model="gpt-4",
+            model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": user_text}]
         )
         gpt_response = response["choices"][0]["message"]["content"]
