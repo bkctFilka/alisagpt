@@ -25,8 +25,8 @@ def alice_skill():
         )
         gpt_response = response["choices"][0]["message"]["content"]
     except Exception as e:
-        print("Ошибка OpenAI:", str(e))
-        gpt_response = "Ошибка при обработке запроса."
+        print("Ошибка OpenAI:", str(e))  # Вывод ошибки в логи
+        gpt_response = f"Ошибка: {str(e)}"
 
     # Отправляем ответ Алисе
     return jsonify({
