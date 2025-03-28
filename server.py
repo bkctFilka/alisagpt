@@ -11,9 +11,9 @@ def alice_skill():
     data = request.json
     user_text = data["request"]["original_utterance"]  # Получаем текст от пользователя
 
-    # Отправляем запрос в ChatGPT
-    try:
-        response = openai.ChatCompletion.create(
+# Отправляем запрос в ChatGPT
+try:
+    response = openai.ChatCompletion.create(
         model="gpt-4",
         messages=[{"role": "user", "content": user_text}]
     )
